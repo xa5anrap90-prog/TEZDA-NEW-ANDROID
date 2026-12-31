@@ -28,6 +28,10 @@ jobs:
         with:
           gradle-version: '8.7'
 
+      - name: Fix Java compatibility
+        run: |
+          sed -i 's/VERSION_1_8/VERSION_17/g' project/app/build.gradle.kts
+
       - name: Build APK
         run: |
           cd project
